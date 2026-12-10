@@ -1,18 +1,21 @@
 
-const sqlite3 = require("sqlite3").verbose();
-const path = require("path");
+require("dotenv").config();
 
-const dbPath = path.join(__dirname, "notes.db");
-const db = new sqlite3.Database(dbPath, (error) => {
-    if (error) {
-        console.error("Database connection failed:", error.message);
-    } else {
-        console.log("Connected to SQLite database!");
-    }
+const { createClient } = require("@libsql/client");
+
+if (!process.env.TURSO_DATABASE_URL || !process.env.TURSO_AUTH_TOKEN) {
+    throw new Error(
+        "Missing TURSO_DATABASE_URL or TURSO_AUTH_TOKEN in your .env file."
+    );
+}
+
+const db = createClient({
+    url: process.env.TURSO_DATABASE_URL,
+    authToken: process.env.TURSO_AUTH_TOKEN
 });
 
-db.serialize(() => {
-    db.run(`
+async function initDatabase() {
+    await db.execute(`
         CREATE TABLE IF NOT EXISTS notes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
@@ -42,34 +45,19 @@ db.serialize(() => {
         ["font_size", "TEXT DEFAULT '16px'"]
     ];
 
-    db.all("PRAGMA table_info(notes)", (error, columns) => {
-        if (error) {
-            console.error("Unable to check database columns:", error.message);
-            return;
+    const result = await db.execute("PRAGMA table_info(notes)");
+    const existingColumns = result.rows.map(column => column.name);
+
+    for (const [column, definition] of migrations) {
+        if (!existingColumns.includes(column)) {
+            await db.execute(
+                `ALTER TABLE notes ADD COLUMN ${column} ${definition}`
+            );
+            console.log(`Added database column: ${column}`);
         }
+    }
 
-        const existingColumns = columns.map(column => column.name);
+    console.log("Connected to Turso database successfully!");
+}
 
-        db.serialize(() => {
-            migrations.forEach(([column, definition]) => {
-                if (!existingColumns.includes(column)) {
-                    db.run(
-                        `ALTER TABLE notes ADD COLUMN ${column} ${definition}`,
-                        (migrationError) => {
-                            if (migrationError) {
-                                console.error(
-                                    `Migration error for ${column}:`,
-                                    migrationError.message
-                                );
-                            } else {
-                                console.log(`Added database column: ${column}`);
-                            }
-                        }
-                    );
-                }
-            });
-        });
-    });
-});
-
-module.exports = db;
+module.exports = { db, initDatabase };
