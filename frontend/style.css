@@ -1,0 +1,1996 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --sage: #829783;
+    --sage-dark: #627965;
+    --cream: #f8f5ee;
+    --ink: #383d36;
+    --muted: #898c83;
+    --border: #e9e4d9;
+    --white: #fffefa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f7f5ef;
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-shell {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+}
+
+.page.active-page {
+    display: block;
+}
+
+/* HEADER */
+
+.top-header,
+.page-header {
+    min-height: 76px;
+    padding: 20px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--sage);
+}
+
+.header-caption,
+.page-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* HOME */
+
+.home-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 85px 35px 35px;
+}
+
+.welcome-heading {
+    margin-bottom: 50px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: var(--sage-dark);
+    font-weight: 700;
+}
+
+.welcome-heading h1,
+.writing-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 57px);
+    line-height: 1.2;
+    font-weight: 500;
+    margin: 17px 0;
+}
+
+.welcome-heading h1 em {
+    color: var(--sage-dark);
+}
+
+.welcome-heading p,
+.writing-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.creation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.creation-card {
+    position: relative;
+    min-height: 180px;
+    padding: 28px;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.creation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #4c584510;
+}
+
+.card-icon {
+    font-size: 26px;
+    color: var(--sage-dark);
+    margin-bottom: 18px;
+}
+
+.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.card-description {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card-arrow {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    color: var(--sage-dark);
+}
+
+.little-note-card {
+    background: #f8f3e9;
+}
+
+.checklist-card {
+    background: #eef3eb;
+}
+
+.journal-card {
+    background: #f5edf0;
+}
+
+.library-card {
+    background: #edf1f5;
+}
+
+.home-footer {
+    margin-top: 65px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* EDITOR PAGES */
+
+.editor-page,
+.saved-page {
+    padding-bottom: 60px;
+}
+
+.back-button {
+    border: 1px solid var(--border);
+    background: transparent;
+    padding: 10px 16px;
+    border-radius: 25px;
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.back-button:hover {
+    background: #eeeee6;
+}
+
+.writing-layout,
+.saved-content {
+    max-width: 900px;
+    padding: 55px 25px;
+    margin: auto;
+}
+
+.writing-heading {
+    margin-bottom: 30px;
+}
+
+/* EDITOR PAPER */
+
+.editor-paper {
+    --paper-background: #fbf6e9;
+
+    background-color: var(--paper-background);
+    border: 1px solid #e9e2d3;
+    border-radius: 8px;
+    padding: 35px;
+    box-shadow: 0 12px 35px #4b48350c;
+    transition: background-color 0.25s ease;
+    position: relative;
+    isolation: isolate;
+}
+
+/* PAPER COLOURS - INDEPENDENT OF DESIGN */
+
+.editor-paper[data-color="cream"] {
+    --paper-background: #fbf6e9;
+}
+
+.editor-paper[data-color="pink"] {
+    --paper-background: #fbe8ed;
+}
+
+.editor-paper[data-color="green"] {
+    --paper-background: #e3eee5;
+}
+
+.editor-paper[data-color="blue"] {
+    --paper-background: #e5eff8;
+}
+
+.editor-paper[data-color="lavender"] {
+    --paper-background: #eee8f7;
+}
+
+.editor-paper[data-color="yellow"] {
+    --paper-background: #fbf2d9;
+}
+
+/* PAPER DESIGNS - INDEPENDENT OF COLOUR */
+
+/* CLASSIC PAPER */
+
+.editor-paper[data-paper="plain"] {
+    background-image: none;
+}
+
+/* COFFEE-STAINED PAPER */
+
+.editor-paper[data-paper="coffee"] {
+    background-image:
+        radial-gradient(ellipse at 8% 12%,
+            #9b683b55 0%,
+            #b88b5940 5%,
+            transparent 17%),
+        radial-gradient(ellipse at 92% 82%,
+            #a16f4140 0%,
+            #c29b6740 7%,
+            transparent 19%),
+        radial-gradient(ellipse at 75% 5%,
+            #a16f4120,
+            transparent 15%),
+        radial-gradient(ellipse at 15% 90%,
+            #a16f4125,
+            transparent 15%);
+}
+
+/* VINTAGE LETTER */
+
+.editor-paper[data-paper="vintage"] {
+    background-image:
+        linear-gradient(
+            90deg,
+            #9d754522,
+            transparent 5%,
+            transparent 95%,
+            #9d754522
+        ),
+        linear-gradient(
+            180deg,
+            #a17a4625,
+            transparent 6%,
+            transparent 94%,
+            #a17a4625
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 60%,
+            #ad89502b 100%
+        );
+}
+
+/* ANTIQUE PARCHMENT */
+
+.editor-paper[data-paper="parchment"] {
+    background-image:
+        radial-gradient(circle at 20% 20%,
+            #a9814b24 0 1px,
+            transparent 2px),
+        radial-gradient(circle at 80% 70%,
+            #a9814b20 0 2px,
+            transparent 3px),
+        linear-gradient(135deg,
+            #b9955420,
+            transparent 45%,
+            #a77d4220);
+    background-size: 35px 35px, 47px 47px, 100% 100%;
+}
+
+/* FLORAL STATIONERY */
+
+.editor-paper[data-paper="floral"] {
+    background-image:
+        radial-gradient(circle at 20px 20px,
+            #d58ba530 2px,
+            transparent 3px),
+        radial-gradient(circle at 25px 16px,
+            #e4a6b530 2px,
+            transparent 3px),
+        radial-gradient(circle at 16px 25px,
+            #e4a6b530 2px,
+            transparent 3px),
+        radial-gradient(circle at 22px 22px,
+            #c4a26b70 1px,
+            transparent 2px);
+    background-size: 65px 65px;
+}
+
+/* TYPEWRITER PAPER */
+
+.editor-paper[data-paper="typewriter"] {
+    background-image:
+        linear-gradient(
+            90deg,
+            #9c825520 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            180deg,
+            transparent 97%,
+            #9c825520 98%
+        );
+    background-size: 100% 100%, 100% 34px;
+}
+
+/* DIGITAL PAPER */
+
+.editor-paper[data-paper="digital"] {
+    background-image:
+        linear-gradient(135deg,
+            #ffffff70,
+            transparent 60%);
+}
+
+/* LINED PAPER */
+
+.editor-paper[data-paper="lined"] {
+    background-image:
+        repeating-linear-gradient(
+            transparent,
+            transparent 31px,
+            #82978335 32px
+        );
+}
+
+/* DOTTED PAPER */
+
+.editor-paper[data-paper="dotted"] {
+    background-image:
+        radial-gradient(#82978370 1px, transparent 1px);
+    background-size: 19px 19px;
+}
+
+/* GRID PAPER */
+
+.editor-paper[data-paper="grid"] {
+    background-image:
+        linear-gradient(#82978325 1px, transparent 1px),
+        linear-gradient(90deg, #82978325 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* PASTEL PAPER */
+
+.editor-paper[data-paper="pastel"] {
+    background-image:
+        linear-gradient(135deg,
+            #ffffff75,
+            transparent 60%),
+        radial-gradient(circle at 90% 10%,
+            #e9c5d330,
+            transparent 25%);
+}
+
+/* NOTE FORM */
+
+.note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+.note-title-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #aaa18c55;
+    outline: none;
+    background: transparent;
+    padding: 10px 3px 17px;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--ink);
+}
+
+.note-title-input::placeholder {
+    color: #aaa69a;
+}
+
+/* TOOLBAR */
+
+.format-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.format-toolbar select,
+.format-toolbar button {
+    min-height: 36px;
+    border: 1px solid #dcd9cf;
+    background: #fffefa;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.format-toolbar button:hover {
+    background: #e9eee7;
+}
+
+.format-toolbar .font-size {
+    width: 76px;
+}
+
+/* WRITING AREA */
+
+.writing-area {
+    min-height: 280px;
+    outline: none;
+    padding: 18px 5px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #393d35;
+    overflow-wrap: anywhere;
+    position: relative;
+    z-index: 1;
+}
+
+.writing-area:empty::before {
+    content: attr(data-placeholder);
+    color: #aaa69a;
+    white-space: pre-line;
+    pointer-events: none;
+}
+
+.writing-area ul,
+.writing-area ol {
+    padding-left: 25px;
+}
+
+/* CUSTOMISATION PANEL */
+
+.customisation-panel {
+    margin-top: 15px;
+    padding: 25px;
+    border: 1px solid #dcded2;
+    border-radius: 12px;
+    background: #ffffffb8;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+.customisation-panel h3 {
+    grid-column: 1 / -1;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: #596f5c;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dfe4da;
+    margin-bottom: 6px;
+}
+
+.custom-option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.customisation-panel label {
+    font-size: 12px;
+    color: #777d72;
+}
+
+.customisation-panel select,
+.customisation-panel input {
+    width: 100%;
+    min-height: 40px;
+    border: 1px solid #deded4;
+    border-radius: 7px;
+    padding: 8px 10px;
+    outline: none;
+    background: #fffefa;
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.customisation-panel select:focus,
+.customisation-panel input:focus {
+    border-color: var(--sage);
+}
+
+.customisation-panel input[type="color"] {
+    padding: 4px;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+/* CHECKLIST */
+
+.checklist-toolbar {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.add-task-button {
+    border: 1px solid #a8b6a4;
+    background: #eef3eb;
+    color: #526a55;
+    border-radius: 25px;
+    padding: 10px 17px;
+    font-size: 12px;
+}
+
+.checklist-area {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 180px;
+}
+
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #82978330;
+    padding: 9px 0;
+}
+
+.task-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--sage-dark);
+    cursor: pointer;
+}
+
+.task-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 6px;
+}
+
+.remove-task-button {
+    border: none;
+    background: transparent;
+    color: #b47d7d;
+    font-size: 21px;
+    padding: 4px 9px;
+}
+
+/* JOURNAL */
+
+.journal-date {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.journal-writing {
+    min-height: 380px;
+}
+
+/* BUTTONS */
+
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.primary-button {
+    border: none;
+    background: var(--sage-dark);
+    color: white;
+}
+
+.primary-button:hover {
+    background: #506653;
+}
+
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+}
+
+/* SAVED NOTES */
+
+.saved-toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.saved-toolbar input,
+.saved-toolbar select {
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    outline: none;
+}
+
+.saved-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.saved-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.saved-note-card {
+    padding: 23px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.saved-note-type {
+    display: inline-block;
+    color: var(--sage-dark);
+    background: #edf2eb;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    margin-bottom: 13px;
+}
+
+.saved-note-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.saved-note-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.saved-note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.saved-note-actions button {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    padding: 8px 15px;
+    font-size: 11px;
+    color: var(--ink);
+}
+
+.saved-note-actions button:hover {
+    background: #edf2eb;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .top-header,
+    .page-header {
+        padding: 17px 5%;
+    }
+
+    .header-caption,
+    .page-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .home-content {
+        padding: 55px 20px 30px;
+    }
+
+    .creation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .writing-layout,
+    .saved-content {
+        padding: 40px 17px;
+    }
+
+    .editor-paper {
+        padding: 20px;
+    }
+
+    .customisation-panel {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .saved-toolbar {
+        flex-direction: column;
+    }
+
+    .saved-notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-actions {
+        flex-wrap: wrap;
+    }
+
+    .format-toolbar select {
+        max-width: 100%;
+    }
+}
+
+
+/* VISUAL WRITING TOOLS */
+
+.writing-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid #e4e3d9;
+    border-radius: 10px;
+    background: #fffefa;
+}
+
+.writing-tools-label {
+    color: #777d72;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.writing-tools-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.writing-tool-btn {
+    min-width: 82px;
+    min-height: 72px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid #e5e3d9;
+    border-radius: 9px;
+    background: #fffefa;
+    color: #59675a;
+    transition: background 0.2s ease, border-color 0.2s ease,
+                transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.writing-tool-btn:hover {
+    background: #f0f4ed;
+    border-color: #a8b8a5;
+    transform: translateY(-2px);
+}
+
+.writing-tool-btn.active,
+.writing-tool-btn[aria-pressed="true"] {
+    background: #eaf0e7;
+    border-color: #829783;
+    box-shadow: 0 0 0 2px #82978320;
+    color: #4f6852;
+}
+
+.writing-tool-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.writing-tool-name {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pen-style {
+    display: none !important;
+}
+
+/* Keep the personalisation area visually grouped at the top of the editor */
+
+.customisation-panel {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 4px;
+}
+
+.customisation-panel h3 {
+    margin-top: 0;
+}
+
+.note-form > .customisation-panel {
+    width: 100%;
+}
+
+@media (max-width: 650px) {
+    .writing-tools {
+        padding: 12px;
+    }
+
+    .writing-tools-buttons {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .writing-tool-btn {
+        min-width: 0;
+        min-height: 66px;
+        padding: 8px 4px;
+    }
+
+    .writing-tool-icon {
+        font-size: 21px;
+    }
+
+    .writing-tool-name {
+        font-size: 10px;
+    }
+}
+
+/* ============================================
+   NOTENEST - COMPLETE SCREEN-FIT LAYOUT
+   Applies to all five pages
+============================================ */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+.app-shell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   HEADERS
+============================================ */
+
+.top-header,
+.page-header {
+    flex: 0 0 62px;
+    min-height: 62px;
+    padding: 10px 7%;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   HOME PAGE
+============================================ */
+
+#home-page {
+    display: none;
+}
+
+#home-page.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+#home-page .home-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 20px 35px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#home-page .welcome-heading {
+    width: 100%;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+#home-page .eyebrow {
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#home-page .welcome-heading h1 {
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.15;
+    margin: 12px auto;
+    text-align: center;
+}
+
+#home-page .welcome-heading p {
+    text-align: center;
+    margin: 0 auto;
+}
+
+#home-page .creation-grid {
+    width: 100%;
+    gap: 16px;
+}
+
+#home-page .creation-card {
+    min-height: clamp(115px, 17vh, 165px);
+    padding: 22px 25px;
+}
+
+#home-page .card-icon {
+    margin-bottom: 10px;
+}
+
+#home-page .home-footer {
+    margin-top: 22px;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   WRITING AND JOURNAL PAGES
+============================================ */
+
+#note-page,
+#checklist-page,
+#journal-page {
+    display: none;
+}
+
+#note-page.active-page,
+#checklist-page.active-page,
+#journal-page.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.writing-layout {
+    flex: 1;
+    width: 100%;
+    max-width: 950px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 12px 25px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.writing-heading {
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+}
+
+.writing-heading h1 {
+    font-size: clamp(28px, 3vw, 38px);
+    line-height: 1.1;
+    margin: 5px 0;
+}
+
+.writing-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Editor paper takes the remaining available height */
+.editor-paper {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+    padding: 18px;
+    overflow: hidden;
+}
+
+/* Form layout */
+.note-form {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Personalisation panel */
+.note-form > .customisation-panel {
+    flex: 0 0 auto;
+    order: -1;
+    padding: 12px 15px;
+    margin: 0;
+    gap: 8px 15px;
+}
+
+.customisation-panel h3 {
+    font-size: 17px;
+    padding-bottom: 7px;
+    margin-bottom: 2px;
+}
+
+.custom-option {
+    gap: 5px;
+}
+
+.customisation-panel label {
+    font-size: 10px;
+}
+
+.customisation-panel select,
+.customisation-panel input {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+.customisation-panel input[type="color"] {
+    min-height: 32px;
+}
+
+/* Title */
+.note-title-input {
+    flex: 0 0 auto;
+    font-size: 20px;
+    padding: 7px 3px 10px;
+}
+
+/* Formatting toolbar */
+.format-toolbar {
+    flex: 0 0 auto;
+    gap: 6px;
+}
+
+.format-toolbar select,
+.format-toolbar button {
+    min-height: 30px;
+    padding: 5px 8px;
+    font-size: 11px;
+}
+
+/* Writing tools */
+.writing-tools {
+    flex: 0 0 auto;
+    padding: 9px 12px;
+    gap: 7px;
+}
+
+.writing-tools-buttons {
+    gap: 7px;
+}
+
+.writing-tool-btn {
+    min-width: 65px;
+    min-height: 55px;
+    padding: 6px 9px;
+}
+
+.writing-tool-icon {
+    font-size: 19px;
+}
+
+.writing-tool-name {
+    font-size: 10px;
+}
+
+/* Writing area scrolls internally when necessary */
+.writing-area {
+    flex: 1 1 auto;
+    min-height: 65px;
+    max-height: none;
+    overflow-y: auto;
+    padding: 10px 5px;
+    line-height: 1.7;
+}
+
+/* Journal date */
+.journal-date {
+    flex: 0 0 auto;
+    font-size: 11px;
+}
+
+/* Save and cancel buttons stay visible */
+.editor-actions {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    padding-top: 5px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 9px 18px;
+}
+
+/* ============================================
+   CHECKLIST PAGE
+============================================ */
+
+#checklist-page .checklist-toolbar {
+    flex: 0 0 auto;
+}
+
+#checklist-page .add-task-button {
+    padding: 8px 14px;
+}
+
+#checklist-page .checklist-area {
+    flex: 1 1 auto;
+    min-height: 65px;
+    overflow-y: auto;
+    padding-right: 5px;
+    gap: 5px;
+}
+
+#checklist-page .task-row {
+    flex: 0 0 auto;
+    padding: 6px 0;
+}
+
+/* ============================================
+   SAVED NOTES PAGE
+============================================ */
+
+#saved-page {
+    display: none;
+}
+
+#saved-page.active-page {
+    display: flex;
+    flex-direction: column;
+}
+
+#saved-page .saved-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1050px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 18px 25px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#saved-page .writing-heading {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+}
+
+#saved-page .writing-heading h1 {
+    font-size: clamp(28px, 3vw, 38px);
+}
+
+#saved-page .saved-toolbar {
+    flex: 0 0 auto;
+    margin: 12px 0;
+    gap: 10px;
+}
+
+#saved-page .saved-toolbar input,
+#saved-page .saved-toolbar select {
+    padding: 10px 13px;
+    font-size: 12px;
+}
+
+#saved-page .saved-notes-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    align-content: start;
+    padding: 3px 5px 10px 0;
+    gap: 12px;
+}
+
+#saved-page .saved-note-card {
+    padding: 16px;
+}
+
+#saved-page .saved-note-card h3 {
+    font-size: 18px;
+}
+
+#saved-page .saved-note-actions {
+    margin-top: 10px;
+}
+
+/* ============================================
+   SMALLER SCREENS
+============================================ */
+
+@media (max-width: 650px) {
+    body {
+        overflow: auto;
+    }
+
+    .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .page,
+    .page.active-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    #home-page .home-content {
+        padding: 35px 20px 25px;
+    }
+
+    #home-page .creation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #home-page .creation-card {
+        min-height: 115px;
+    }
+
+    .writing-layout,
+    #saved-page .saved-content {
+        padding: 22px 16px;
+        overflow: visible;
+    }
+
+    .editor-paper {
+        flex: none;
+        max-height: none;
+        overflow: visible;
+        padding: 15px;
+    }
+
+    .note-form {
+        height: auto;
+    }
+
+    .customisation-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .writing-area {
+        min-height: 180px;
+        max-height: 45vh;
+    }
+
+    #checklist-page .checklist-area {
+        min-height: 150px;
+        max-height: 45vh;
+    }
+
+    #saved-page .saved-notes-grid {
+        overflow: visible;
+    }
+
+    #saved-page .saved-toolbar {
+        flex-direction: column;
+    }
+}
+
+/* Short laptop screens */
+@media (min-width: 651px) and (max-height: 760px) {
+    .writing-layout {
+        padding-top: 7px;
+        padding-bottom: 8px;
+    }
+
+    .writing-heading {
+        margin-bottom: 7px;
+    }
+
+    .writing-heading h1 {
+        font-size: 28px;
+    }
+
+    .editor-paper {
+        padding: 12px;
+    }
+
+    .note-form {
+        gap: 7px;
+    }
+
+    .customisation-panel {
+        padding: 9px 12px;
+    }
+
+    .writing-tools {
+        padding: 7px 10px;
+    }
+
+    #home-page .home-content {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+
+    #home-page .welcome-heading {
+        margin-bottom: 18px;
+    }
+
+    #home-page .home-footer {
+        margin-top: 12px;
+    }
+}
+
+/* =========================================
+   NOTENEST — PASTEL SCRAPBOOK BACKGROUND
+   ========================================= */
+
+body {
+    background-color: #fbf6f4;
+    background-image:
+        radial-gradient(ellipse at 8% 12%,
+            rgba(247, 202, 215, 0.48), transparent 28%),
+        radial-gradient(ellipse at 92% 15%,
+            rgba(218, 207, 244, 0.48), transparent 30%),
+        radial-gradient(ellipse at 85% 88%,
+            rgba(250, 224, 199, 0.42), transparent 27%),
+        radial-gradient(ellipse at 12% 85%,
+            rgba(218, 232, 215, 0.42), transparent 30%),
+        linear-gradient(135deg, #fffaf6, #f9f3f7);
+    background-attachment: fixed;
+    isolation: isolate;
+}
+
+/* Soft decorative paper texture */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle,
+            rgba(196, 151, 171, 0.22) 1px,
+            transparent 1.5px),
+        radial-gradient(circle,
+            rgba(183, 164, 207, 0.17) 1px,
+            transparent 1.5px);
+
+    background-size: 34px 34px, 49px 49px;
+    background-position: 0 0, 17px 20px;
+    opacity: 0.38;
+}
+
+/* Delicate scrapbook-inspired corner decorations */
+
+body::after {
+    content: "✿  ✧";
+    position: fixed;
+    top: 22px;
+    right: 35px;
+    z-index: 5;
+    pointer-events: none;
+
+    font-size: 25px;
+    letter-spacing: 12px;
+    color: rgba(184, 137, 163, 0.42);
+}
+
+/* Keep every page transparent so the background is visible */
+
+.page {
+    background: transparent;
+}
+
+/* Soft translucent header */
+
+.top-header,
+.page-header {
+    background: rgba(255, 251, 249, 0.48);
+    backdrop-filter: blur(8px);
+    border-bottom-color: rgba(216, 194, 202, 0.55);
+}
+
+/* Gentle scrapbook feel on the home cards */
+
+.creation-card {
+    box-shadow: 0 8px 24px rgba(126, 94, 112, 0.045);
+    border-color: rgba(218, 197, 205, 0.75);
+}
+
+.creation-card:hover {
+    box-shadow: 0 13px 28px rgba(126, 94, 112, 0.11);
+}
+
+/* Keep the writing paper clear and readable */
+
+.editor-paper {
+    box-shadow: 0 12px 35px rgba(126, 94, 112, 0.10);
+}
+
+/* Soft stationery look for saved notes */
+
+.saved-note-card {
+    box-shadow: 0 7px 20px rgba(126, 94, 112, 0.06);
+    border-color: rgba(218, 197, 205, 0.7);
+}
+
+/* Mobile-friendly decoration */
+
+@media (max-width: 650px) {
+    body::after {
+        top: 12px;
+        right: 12px;
+        font-size: 19px;
+    }
+}
+
+/* =====================================
+   NOTENEST — CREATIVE SCRAPBOOK HEADER
+   ===================================== */
+
+.top-header {
+    position: relative;
+    overflow: hidden;
+    min-height: 88px;
+    padding: 18px 7%;
+
+    background:
+        radial-gradient(circle at 12% 20%,
+            rgba(255, 255, 255, 0.85), transparent 22%),
+        radial-gradient(circle at 85% 80%,
+            rgba(224, 205, 239, 0.35), transparent 25%),
+        linear-gradient(110deg,
+            #fff0f2 0%,
+            #fffaf5 48%,
+            #f5effa 100%);
+
+    border-bottom: 1px solid #e8d7df;
+}
+
+/* Delicate decorative pattern */
+
+.top-header::before {
+    content: "✿     ✧       ♡       ✿";
+    position: absolute;
+    right: 4%;
+    top: 5px;
+    font-size: 17px;
+    letter-spacing: 15px;
+    color: rgba(183, 137, 163, 0.25);
+    pointer-events: none;
+}
+
+/* Decorative bottom ribbon */
+
+.top-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 7%;
+    width: 86%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e9bdce,
+        #d9c6eb,
+        #e9bdce,
+        transparent
+    );
+}
+
+/* Logo styling */
+
+.top-header .brand {
+    position: relative;
+    z-index: 1;
+    font-size: 31px;
+    letter-spacing: -0.7px;
+    color: #403a3b;
+    transition: color 0.2s ease;
+}
+
+.top-header .brand span {
+    color: #c28ba5;
+}
+
+/* Tiny floral accent beside the logo */
+
+.top-header .brand::after {
+    content: " ✿";
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 15px;
+    color: #d49ab3;
+    vertical-align: top;
+    margin-left: 5px;
+}
+
+/* Tagline styling */
+
+.top-header .header-caption {
+    position: relative;
+    z-index: 1;
+    color: #927b8b;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+}
+
+/* Mobile header */
+
+@media (max-width: 650px) {
+    .top-header {
+        padding: 17px 5%;
+        min-height: 75px;
+    }
+
+    .top-header .brand {
+        font-size: 25px;
+    }
+
+    .top-header .header-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .top-header::before {
+        right: 2%;
+        letter-spacing: 7px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   NOTENEST — PASTEL SCRAPBOOK HOME CARDS
+   ========================================= */
+
+.creation-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 185px;
+    border-radius: 18px;
+    padding: 30px;
+    border: 1px solid rgba(218, 190, 203, 0.65);
+
+    box-shadow:
+        0 5px 15px rgba(120, 91, 111, 0.045),
+        0 1px 3px rgba(120, 91, 111, 0.035);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Decorative pastel circle */
+
+.creation-card::before {
+    content: "";
+    position: absolute;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    right: -35px;
+    top: -42px;
+    z-index: -1;
+    opacity: 0.65;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+/* Tiny scrapbook decoration */
+
+.creation-card::after {
+    content: "✧";
+    position: absolute;
+    right: 24px;
+    top: 23px;
+    font-size: 25px;
+    color: rgba(166, 126, 151, 0.48);
+    transition: transform 0.3s ease;
+}
+
+/* Individual card personalities */
+
+.little-note-card {
+    background:
+        radial-gradient(circle at 90% 10%,
+            #f5d9e5 0%, transparent 38%),
+        linear-gradient(135deg, #fff8f3, #f8edf0);
+}
+
+.checklist-card {
+    background:
+        radial-gradient(circle at 90% 10%,
+            #dcebdc 0%, transparent 38%),
+        linear-gradient(135deg, #f8faf2, #edf4ec);
+}
+
+.journal-card {
+    background:
+        radial-gradient(circle at 90% 10%,
+            #eadcf3 0%, transparent 38%),
+        linear-gradient(135deg, #fcf6fa, #f2eaf6);
+}
+
+.library-card {
+    background:
+        radial-gradient(circle at 90% 10%,
+            #dce8f3 0%, transparent 38%),
+        linear-gradient(135deg, #f7f9fc, #eaf0f7);
+}
+
+/* Keep card content above decorations */
+
+.creation-card .card-icon,
+.creation-card .card-title,
+.creation-card .card-description {
+    position: relative;
+    z-index: 1;
+}
+
+.creation-card .card-icon {
+    font-size: 29px;
+    margin-bottom: 19px;
+    transition: transform 0.3s ease;
+}
+
+.creation-card .card-title {
+    font-size: 23px;
+    color: #494047;
+}
+
+.creation-card .card-description {
+    color: #817681;
+    line-height: 1.7;
+}
+
+/* Hover animation */
+
+.creation-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(198, 155, 176, 0.7);
+
+    box-shadow:
+        0 14px 28px rgba(120, 91, 111, 0.10),
+        0 4px 10px rgba(120, 91, 111, 0.045);
+}
+
+.creation-card:hover::after {
+    transform: rotate(25deg) scale(1.25);
+}
+
+.creation-card:hover .card-icon {
+    transform: translateY(-3px) rotate(-5deg);
+}
+
+/* Arrow styling */
+
+.creation-card .card-arrow {
+    z-index: 2;
+    color: #a77e98;
+    font-size: 19px;
+    transition: transform 0.3s ease;
+}
+
+.creation-card:hover .card-arrow {
+    transform: translateX(5px);
+}
+
+/* Mobile spacing */
+
+@media (max-width: 650px) {
+    .creation-card {
+        min-height: 160px;
+        padding: 23px;
+    }
+
+    .creation-card .card-title {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   NOTENEST — EDITOR & LIBRARY AESTHETIC
+   ========================================= */
+
+/* Editor and saved page headers */
+
+.page-header {
+    background:
+        radial-gradient(circle at 90% 10%,
+            rgba(231, 211, 240, 0.48), transparent 30%),
+        linear-gradient(110deg,
+            rgba(255, 240, 244, 0.88),
+            rgba(255, 250, 246, 0.9));
+}
+
+/* Writing page headings */
+
+.writing-heading {
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.writing-heading h1 {
+    color: #51434c;
+}
+
+.writing-heading .eyebrow {
+    color: #b17f9b;
+}
+
+/* Decorative heading underline */
+
+.writing-heading::after {
+    content: "✧  ♡  ✧";
+    display: block;
+    margin-top: 13px;
+    color: #c99bb2;
+    font-size: 14px;
+    letter-spacing: 7px;
+}
+
+/* Customisation panel */
+
+.customisation-panel {
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(236, 221, 241, 0.38), transparent 35%),
+        rgba(255, 250, 249, 0.88);
+
+    border: 1px solid #ead9e2;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(126, 94, 112, 0.045);
+}
+
+.customisation-panel h3 {
+    color: #98728a;
+    border-bottom-color: #eadce4;
+}
+
+/* Writing tool stationery panel */
+
+.writing-tools {
+    background:
+        linear-gradient(135deg,
+            rgba(255, 247, 248, 0.96),
+            rgba(249, 245, 253, 0.96));
+
+    border-color: #eadce6;
+    box-shadow: 0 5px 16px rgba(126, 94, 112, 0.045);
+}
+
+/* Individual writing tool buttons */
+
+.writing-tool-btn {
+    border-color: #eadde4;
+    background: rgba(255, 255, 255, 0.8);
+    color: #80677a;
+}
+
+.writing-tool-btn:hover,
+.writing-tool-btn.active,
+.writing-tool-btn[aria-pressed="true"] {
+    background: #f7eaf1;
+    border-color: #d8a9c0;
+    color: #9a6685;
+}
+
+/* Editor paper */
+
+.editor-paper {
+    border-color: #eadde0;
+    box-shadow:
+        0 12px 30px rgba(126, 94, 112, 0.07),
+        0 2px 5px rgba(126, 94, 112, 0.035);
+}
+
+/* Saved notes toolbar */
+
+.saved-toolbar input,
+.saved-toolbar select {
+    border-color: #e7d8e0;
+    background: rgba(255, 251, 250, 0.92);
+}
+
+.saved-toolbar input:focus,
+.saved-toolbar select:focus {
+    border-color: #c99bb2;
+    box-shadow: 0 0 0 3px rgba(201, 155, 178, 0.12);
+}
+
+/* Saved note cards */
+
+.saved-note-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg,
+            #fffdfb,
+            #fff7f8);
+
+    border: 1px solid #eadce3;
+    border-radius: 15px;
+    box-shadow: 0 7px 20px rgba(126, 94, 112, 0.055);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Small decorative sparkle */
+
+.saved-note-card::after {
+    content: "✧";
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    color: #d4a9bd;
+    font-size: 19px;
+    pointer-events: none;
+}
+
+.saved-note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(126, 94, 112, 0.10);
+}
+
+.saved-note-card h3 {
+    color: #594852;
+}
+
+.saved-note-type {
+    background: #f6e9ef;
+    color: #a06f8a;
+}
+
+/* Action buttons */
+
+.primary-button {
+    background: #a77e98;
+}
+
+.primary-button:hover {
+    background: #906580;
+}
+
+.secondary-button {
+    border-color: #e3d1dc;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.secondary-button:hover {
+    background: #f8edf2;
+}
+
+/* =========================================
+   DEAR DIARY — SAVE BUTTON VISIBILITY FIX
+   ========================================= */
+
+#journal-page .editor-paper {
+    overflow: hidden;
+}
+
+#journal-page .note-form {
+    height: 100%;
+    min-height: 0;
+    gap: 7px;
+}
+
+#journal-page .journal-writing {
+    flex: 1 1 0;
+    min-height: 0 !important;
+    max-height: none;
+    overflow-y: auto;
+}
+
+#journal-page .editor-actions {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 2;
+    margin-top: 2px;
+    padding: 5px 0 2px;
+}
+
+#journal-page .editor-actions button {
+    flex-shrink: 0;
+}
