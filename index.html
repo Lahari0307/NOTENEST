@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NoteNest | Your Creative Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- HOME PAGE -->
+    <section id="home-page" class="page active-page">
+
+        <header class="top-header">
+            <a class="brand" href="#" id="home-brand">NoteNest<span>.</span></a>
+            <span class="header-caption">A little space for everything ♡</span>
+        </header>
+
+        <main class="home-content">
+
+            <div class="welcome-heading">
+                <span class="eyebrow">YOUR PERSONAL CREATIVE SPACE</span>
+                <h1>Every thought deserves<br>a little <em>space.</em></h1>
+                <p>Write your thoughts, organise your days and keep your memories close.</p>
+            </div>
+
+            <div class="creation-grid">
+
+                <button class="creation-card little-note-card" data-page="note-page">
+                    <span class="card-icon">✎</span>
+                    <span class="card-title">Little Note</span>
+                    <span class="card-description">Capture your little thoughts</span>
+                    <span class="card-arrow">↗</span>
+                </button>
+
+                <button class="creation-card checklist-card" data-page="checklist-page">
+                    <span class="card-icon">☑</span>
+                    <span class="card-title">Checklist</span>
+                    <span class="card-description">Make your plans happen</span>
+                    <span class="card-arrow">↗</span>
+                </button>
+
+                <button class="creation-card journal-card" data-page="journal-page">
+                    <span class="card-icon">♡</span>
+                    <span class="card-title">Journal Entry</span>
+                    <span class="card-description">A page just for you</span>
+                    <span class="card-arrow">↗</span>
+                </button>
+
+                <button class="creation-card library-card" data-page="saved-page">
+                    <span class="card-icon">▤</span>
+                    <span class="card-title">Browse Saved Notes</span>
+                    <span class="card-description">Revisit everything you've saved</span>
+                    <span class="card-arrow">↗</span>
+                </button>
+
+            </div>
+
+            <div class="home-footer">
+                <span>Made for your thoughts, plans & little moments.</span>
+                <span>✿</span>
+            </div>
+
+        </main>
+    </section>
+
+
+    <!-- LITTLE NOTE PAGE -->
+    <section id="note-page" class="page editor-page">
+
+        <header class="page-header">
+            <button class="back-button" data-back>← Home</button>
+            <span class="brand">NoteNest<span>.</span></span>
+            <span class="page-label">LITTLE NOTE</span>
+        </header>
+
+        <main class="writing-layout">
+
+            <div class="writing-heading">
+                <span class="eyebrow">A THOUGHT TO KEEP</span>
+                <h1>Little Note</h1>
+                <p>Sometimes the smallest thoughts deserve a page of their own.</p>
+            </div>
+
+            <div class="editor-paper">
+
+                <form class="note-form" data-note-type="note">
+
+                    <!-- PERSONALISE YOUR PAGE -->
+                    <div class="customisation-panel">
+
+                        <h3>Personalise Your Page</h3>
+
+                        <div class="custom-option">
+                            <label>Paper design</label>
+                            <select class="paper-style">
+                                <option value="plain">Classic paper</option>
+                                <option value="coffee">Coffee-stained paper</option>
+                                <option value="vintage">Vintage letter</option>
+                                <option value="parchment">Antique parchment</option>
+                                <option value="floral">Floral stationery</option>
+                                <option value="typewriter">Typewriter paper</option>
+                                <option value="digital">Digital paper</option>
+                                <option value="lined">Lined paper</option>
+                                <option value="dotted">Dotted journal</option>
+                                <option value="grid">Grid paper</option>
+                                <option value="pastel">Pastel aesthetic</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Paper colour</label>
+                            <select class="paper-color">
+                                <option value="cream">Warm cream</option>
+                                <option value="pink">Blush pink</option>
+                                <option value="green">Sage green</option>
+                                <option value="blue">Powder blue</option>
+                                <option value="lavender">Lavender</option>
+                                <option value="yellow">Soft yellow</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Ink colour</label>
+                            <input class="pen-color" type="color" value="#393d35">
+                        </div>
+
+                    </div>
+
+                    <input class="note-title-input" type="text"
+                        name="title" placeholder="Give your note a title..." required>
+
+                    <!-- TEXT FORMATTING -->
+                    <div class="format-toolbar">
+
+                        <select class="font-family" aria-label="Font family">
+                            <option value="DM Sans">DM Sans</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Courier New">Typewriter</option>
+                            <option value="cursive">Handwriting</option>
+                        </select>
+
+                        <select class="font-size" aria-label="Font size">
+                            <option value="12px">12</option>
+                            <option value="14px">14</option>
+                            <option value="16px" selected>16</option>
+                            <option value="18px">18</option>
+                            <option value="20px">20</option>
+                            <option value="24px">24</option>
+                            <option value="28px">28</option>
+                            <option value="32px">32</option>
+                            <option value="36px">36</option>
+                        </select>
+
+                        <button type="button" data-command="bold"><b>B</b></button>
+                        <button type="button" data-command="italic"><i>I</i></button>
+                        <button type="button" data-command="underline"><u>U</u></button>
+                        <button type="button" data-command="strikeThrough"><s>S</s></button>
+                        <button type="button" data-command="insertUnorderedList">• List</button>
+                        <button type="button" data-command="insertOrderedList">1. List</button>
+
+                    </div>
+
+                    <!-- VISUAL WRITING TOOLS -->
+                    <div class="writing-tools">
+
+                        <span class="tools-heading">Writing tools</span>
+
+                        <div class="writing-tools-buttons">
+
+                            <button type="button"
+                                class="writing-tool-btn active"
+                                data-writing-tool="pen"
+                                title="Regular Pen">
+                                <span class="tool-icon">✒️</span>
+                                <span>Pen</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="marker"
+                                title="Highlighter">
+                                <span class="tool-icon">🖍️</span>
+                                <span>Marker</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="pencil"
+                                title="Pencil">
+                                <span class="tool-icon">✏️</span>
+                                <span>Pencil</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="eraser"
+                                title="Eraser">
+                                <span class="tool-icon">🧽</span>
+                                <span>Eraser</span>
+                            </button>
+
+                        </div>
+
+                        <select class="pen-style" hidden>
+                            <option value="pen">Pen</option>
+                            <option value="marker">Marker</option>
+                            <option value="pencil">Pencil</option>
+                            <option value="eraser">Eraser</option>
+                        </select>
+
+                    </div>
+
+                    <div class="writing-area"
+                        contenteditable="true"
+                        data-placeholder="Start writing your thoughts here..."></div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="secondary-button" data-back>Cancel</button>
+                        <button type="submit" class="primary-button">Save Note ♡</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </main>
+    </section>
+
+
+    <!-- CHECKLIST PAGE -->
+    <section id="checklist-page" class="page editor-page">
+
+        <header class="page-header">
+            <button class="back-button" data-back>← Home</button>
+            <span class="brand">NoteNest<span>.</span></span>
+            <span class="page-label">YOUR PLANS</span>
+        </header>
+
+        <main class="writing-layout">
+
+            <div class="writing-heading">
+                <span class="eyebrow">ONE STEP AT A TIME</span>
+                <h1>Checklist</h1>
+                <p>Turn your little plans into lovely accomplishments.</p>
+            </div>
+
+            <div class="editor-paper">
+
+                <form class="note-form" data-note-type="checklist">
+
+                    <!-- PERSONALISE YOUR PAGE -->
+                    <div class="customisation-panel">
+
+                        <h3>Personalise Your Page</h3>
+
+                        <div class="custom-option">
+                            <label>Paper design</label>
+                            <select class="paper-style">
+                                <option value="plain">Classic paper</option>
+                                <option value="coffee">Coffee-stained paper</option>
+                                <option value="vintage">Vintage letter</option>
+                                <option value="parchment">Antique parchment</option>
+                                <option value="floral">Floral stationery</option>
+                                <option value="typewriter">Typewriter paper</option>
+                                <option value="digital">Digital paper</option>
+                                <option value="lined">Lined paper</option>
+                                <option value="dotted">Dotted journal</option>
+                                <option value="grid">Grid paper</option>
+                                <option value="pastel">Pastel aesthetic</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Paper colour</label>
+                            <select class="paper-color">
+                                <option value="cream">Warm cream</option>
+                                <option value="pink">Blush pink</option>
+                                <option value="green">Sage green</option>
+                                <option value="blue">Powder blue</option>
+                                <option value="lavender">Lavender</option>
+                                <option value="yellow">Soft yellow</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <input class="note-title-input" type="text"
+                        name="title" placeholder="What are you planning?" required>
+
+                    <div class="checklist-toolbar">
+                        <button type="button" class="add-task-button">＋ Add a task</button>
+                    </div>
+
+                    <div class="checklist-area"></div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="secondary-button" data-back>Cancel</button>
+                        <button type="submit" class="primary-button">Save Checklist ♡</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </main>
+    </section>
+
+
+    <!-- JOURNAL PAGE -->
+    <section id="journal-page" class="page editor-page">
+
+        <header class="page-header">
+            <button class="back-button" data-back>← Home</button>
+            <span class="brand">NoteNest<span>.</span></span>
+            <span class="page-label">YOUR PRIVATE PAGES</span>
+        </header>
+
+        <main class="writing-layout">
+
+            <div class="writing-heading">
+                <span class="eyebrow">A MOMENT FOR YOURSELF</span>
+                <h1>Dear Diary...</h1>
+                <p>Your memories, feelings and stories belong here.</p>
+            </div>
+
+            <div class="editor-paper journal-paper">
+
+                <form class="note-form" data-note-type="journal">
+
+                    <!-- PERSONALISE YOUR PAGE -->
+                    <div class="customisation-panel">
+
+                        <h3>Personalise Your Page</h3>
+
+                        <div class="custom-option">
+                            <label>Paper design</label>
+                            <select class="paper-style">
+                                <option value="vintage">Vintage letter</option>
+                                <option value="coffee">Coffee-stained paper</option>
+                                <option value="parchment">Antique parchment</option>
+                                <option value="floral">Floral stationery</option>
+                                <option value="plain">Classic paper</option>
+                                <option value="typewriter">Typewriter paper</option>
+                                <option value="digital">Digital paper</option>
+                                <option value="lined">Lined paper</option>
+                                <option value="dotted">Dotted journal</option>
+                                <option value="grid">Grid paper</option>
+                                <option value="pastel">Pastel aesthetic</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Paper colour</label>
+                            <select class="paper-color">
+                                <option value="cream">Warm cream</option>
+                                <option value="pink">Blush pink</option>
+                                <option value="green">Sage green</option>
+                                <option value="blue">Powder blue</option>
+                                <option value="lavender">Lavender</option>
+                                <option value="yellow">Soft yellow</option>
+                            </select>
+                        </div>
+
+                        <div class="custom-option">
+                            <label>Ink colour</label>
+                            <input class="pen-color" type="color" value="#393d35">
+                        </div>
+
+                    </div>
+
+                    <input class="note-title-input" type="text"
+                        name="title" placeholder="Today's journal title..." required>
+
+                    <div class="journal-date"></div>
+
+                    <!-- TEXT FORMATTING -->
+                    <div class="format-toolbar">
+
+                        <select class="font-family" aria-label="Font family">
+                            <option value="Georgia">Georgia</option>
+                            <option value="DM Sans">DM Sans</option>
+                            <option value="cursive">Handwriting</option>
+                            <option value="Courier New">Typewriter</option>
+                        </select>
+
+                        <select class="font-size" aria-label="Font size">
+                            <option value="12px">12</option>
+                            <option value="14px">14</option>
+                            <option value="16px" selected>16</option>
+                            <option value="18px">18</option>
+                            <option value="20px">20</option>
+                            <option value="24px">24</option>
+                            <option value="28px">28</option>
+                            <option value="32px">32</option>
+                            <option value="36px">36</option>
+                        </select>
+
+                        <button type="button" data-command="bold"><b>B</b></button>
+                        <button type="button" data-command="italic"><i>I</i></button>
+                        <button type="button" data-command="underline"><u>U</u></button>
+
+                    </div>
+
+                    <!-- VISUAL WRITING TOOLS -->
+                    <div class="writing-tools">
+
+                        <span class="tools-heading">Writing tools</span>
+
+                        <div class="writing-tools-buttons">
+
+                            <button type="button"
+                                class="writing-tool-btn active"
+                                data-writing-tool="pen"
+                                title="Regular Pen">
+                                <span class="tool-icon">✒️</span>
+                                <span>Pen</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="marker"
+                                title="Highlighter">
+                                <span class="tool-icon">🖍️</span>
+                                <span>Marker</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="pencil"
+                                title="Pencil">
+                                <span class="tool-icon">✏️</span>
+                                <span>Pencil</span>
+                            </button>
+
+                            <button type="button"
+                                class="writing-tool-btn"
+                                data-writing-tool="eraser"
+                                title="Eraser">
+                                <span class="tool-icon">🧽</span>
+                                <span>Eraser</span>
+                            </button>
+
+                        </div>
+
+                        <select class="pen-style" hidden>
+                            <option value="pen">Pen</option>
+                            <option value="marker">Marker</option>
+                            <option value="pencil">Pencil</option>
+                            <option value="eraser">Eraser</option>
+                        </select>
+
+                    </div>
+
+                    <div class="writing-area journal-writing"
+                        contenteditable="true"
+                        data-placeholder="Dear Diary,&#10;&#10;Today I want to remember..."></div>
+
+                    <div class="editor-actions">
+                        <button type="button" class="secondary-button" data-back>Cancel</button>
+                        <button type="submit" class="primary-button">Save Journal ♡</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </main>
+    </section>
+
+
+    <!-- SAVED NOTES PAGE -->
+    <section id="saved-page" class="page saved-page">
+
+        <header class="page-header">
+            <button class="back-button" data-back>← Home</button>
+            <span class="brand">NoteNest<span>.</span></span>
+            <span class="page-label">YOUR COLLECTION</span>
+        </header>
+
+        <main class="saved-content">
+
+            <div class="writing-heading">
+                <span class="eyebrow">A COLLECTION OF LITTLE THINGS</span>
+                <h1>Your Saved Pages</h1>
+                <p>All your thoughts, plans and memories in one place.</p>
+            </div>
+
+            <div class="saved-toolbar">
+
+                <input type="search" id="saved-search"
+                    placeholder="Search your saved pages...">
+
+                <select id="saved-filter">
+                    <option value="all">All entries</option>
+                    <option value="note">Little Notes</option>
+                    <option value="checklist">Checklists</option>
+                    <option value="journal">Journal Entries</option>
+                </select>
+
+            </div>
+
+            <div id="saved-notes-container" class="saved-notes-grid">
+                <p class="empty-message">Your saved pages will appear here.</p>
+            </div>
+
+        </main>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
